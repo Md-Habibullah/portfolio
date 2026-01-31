@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { Variants, motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Code2, Briefcase, User, Mail, Home, Sparkles, Globe, Moon, Sun } from "lucide-react";
+import { Menu, X, Code2, Briefcase, User, Mail, Home, Sparkles, Globe, Moon, Sun, Circle } from "lucide-react"; // Added Circle icon
 import { Button } from "@/components/ui/button";
 
 const navItems = [
@@ -104,8 +104,15 @@ const MobileMenu = ({ isOpen, setIsOpen, activeSection, scrollToSection }: Mobil
                         <div className="p-6 border-b border-white/10 bg-gradient-to-r from-gray-900 to-black">
                             <div className="flex items-center justify-between mb-6">
                                 <div className="flex items-center space-x-3">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-cosmic-primary to-cosmic-secondary flex items-center justify-center">
-                                        <Code2 className="w-6 h-6 text-white" />
+                                    <div className="relative">
+                                        <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-cosmic-primary to-cosmic-secondary flex items-center justify-center">
+                                            <Code2 className="w-6 h-6 text-white" />
+                                            {/* Mobile Available Tag */}
+                                            <div className="absolute -top-1 -right-1 flex items-center">
+                                                <Circle className="w-3 h-3 text-emerald-500 fill-emerald-500" />
+                                                <span className="absolute text-[8px] font-bold text-white">●</span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div>
                                         <h2 className="font-bold text-lg text-white">Habib.dev</h2>
@@ -416,6 +423,19 @@ const Navbar = () => {
                             <div className="relative">
                                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-cosmic-primary to-cosmic-secondary flex items-center justify-center shadow-cosmic">
                                     <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+
+                                    {/* Green Available Tag */}
+                                    <div className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex items-center">
+                                        <Circle className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-emerald-500 fill-emerald-500" />
+                                        <span className="absolute text-[6px] sm:text-[8px] font-bold text-white">●</span>
+                                    </div>
+
+                                    {/* Pulse Animation Effect */}
+                                    <motion.div
+                                        className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full border border-emerald-500/50"
+                                        animate={{ scale: [1, 1.5, 1] }}
+                                        transition={{ duration: 2, repeat: Infinity }}
+                                    />
                                 </div>
                                 <motion.div
                                     animate={{ scale: [1, 1.2, 1] }}
@@ -424,9 +444,17 @@ const Navbar = () => {
                                 />
                             </div>
                             <div className="hidden sm:block">
-                                <span className="font-heading text-xl sm:text-2xl font-bold text-gradient-primary">
-                                    Habib<span className="text-cosmic-accent">.</span>dev
-                                </span>
+                                <div className="flex items-center space-x-2">
+                                    <span className="font-heading text-xl sm:text-2xl font-bold text-gradient-primary">
+                                        Habib<span className="text-cosmic-accent">.</span>dev
+                                    </span>
+
+                                    {/* Available Badge for Desktop */}
+                                    <div className="flex items-center space-x-1 px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full">
+                                        <Circle className="w-2 h-2 text-emerald-500 fill-emerald-500" />
+                                        <span className="text-xs font-medium text-emerald-400">Available</span>
+                                    </div>
+                                </div>
                                 <p className="text-xs text-cosmic-text-secondary">Full Stack Developer</p>
                             </div>
                         </motion.div>

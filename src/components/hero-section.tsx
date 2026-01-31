@@ -199,7 +199,12 @@ const MobileHero = ({ scrollToSection, isMobile }: MobileHeroProps) => (
                 </Button>
 
                 <Button
-                    onClick={() => scrollToSection("#contact")}
+                    onClick={() =>
+                        window.open(
+                            "https://drive.google.com/drive/folders/1ezJXxForS5uVP1Q1SL21gVl3VYFXmJ5X",
+                            "_blank"
+                        )
+                    }
                     variant="outline"
                     className="py-4 rounded-xl border-cosmic-primary/30 hover:bg-cosmic-primary/10"
                 >
@@ -358,7 +363,12 @@ const DesktopHero = ({ scrollToSection }: DesktopHeroProps) => (
                         </Button>
 
                         <Button
-                            onClick={() => scrollToSection("#contact")}
+                            onClick={() =>
+                                window.open(
+                                    "https://drive.google.com/drive/folders/1ezJXxForS5uVP1Q1SL21gVl3VYFXmJ5X",
+                                    "_blank"
+                                )
+                            }
                             variant="outline"
                             className="px-8 py-6 rounded-full border-cosmic-primary/30 hover:bg-cosmic-primary/10 hover:border-cosmic-primary transition-all duration-300"
                             size="lg"

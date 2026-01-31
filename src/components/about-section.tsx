@@ -22,13 +22,24 @@ import {
     Users,
     Code2,
     Brain,
-    BookOpen
+    BookOpen,
+    Heart,
+    Music,
+    GamepadIcon,
+    Users2,
+    BrainCircuit,
+    Target as TargetIcon,
+    TrendingUp,
+    Coffee,
+    MessageSquare,
+    Palette,
+    Dumbbell
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 const AboutSection = () => {
     const containerRef = useRef(null);
-    const [activeTab, setActiveTab] = useState("personal");
+    const [activeTab, setActiveTab] = useState("journey");
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -39,62 +50,77 @@ const AboutSection = () => {
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0.2]);
 
     const stats = [
-        { label: "Years Experience", value: "3+", icon: <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-primary to-cosmic-secondary" },
-        { label: "Projects Completed", value: "20+", icon: <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-accent to-cosmic-primary" },
-        { label: "Technologies", value: "15+", icon: <Code className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-secondary to-cosmic-accent" },
-        { label: "Database Mastery", value: "2+", icon: <Database className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-primary to-cosmic-accent" },
+        { label: "Coding Journey", value: "5+", icon: <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-primary to-cosmic-secondary" },
+        { label: "Projects Built", value: "30+", icon: <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-accent to-cosmic-primary" },
+        { label: "Tech Stack", value: "15+", icon: <Code className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-secondary to-cosmic-accent" },
+        { label: "Focus Areas", value: "Full Stack", icon: <TargetIcon className="w-4 h-4 sm:w-5 sm:h-5" />, color: "from-cosmic-primary to-cosmic-accent" },
     ];
 
-    const experiences = [
+    const journeyTimeline = [
         {
-            year: "2020-2024",
-            role: "Diploma in Computer Science",
-            place: "Rangpur Polytechnic Institute",
+            year: "2019",
+            title: "The Beginning",
+            description: "Started coding journey with HTML & CSS",
+            icon: <Code2 className="w-4 h-4 sm:w-5 sm:h-5" />,
+            color: "border-l-blue-500",
+            gradient: "from-blue-500/10 via-blue-500/5 to-transparent"
+        },
+        {
+            year: "2020",
+            title: "Building Foundations",
+            description: "Learned Bootstrap & JavaScript, built first projects",
+            icon: <Layers className="w-4 h-4 sm:w-5 sm:h-5" />,
+            color: "border-l-green-500",
+            gradient: "from-green-500/10 via-green-500/5 to-transparent"
+        },
+        {
+            year: "2021",
+            title: "Formal Education",
+            description: "Started Diploma in Computer Science & Engineering",
             icon: <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />,
-            color: "border-l-cosmic-primary",
-            gradient: "from-cosmic-primary/10 via-cosmic-primary/5 to-transparent"
+            color: "border-l-purple-500",
+            gradient: "from-purple-500/10 via-purple-500/5 to-transparent"
         },
         {
-            year: "3 Years",
-            role: "Full Stack Development",
-            place: "Professional Coding Experience",
-            icon: <Cpu className="w-4 h-4 sm:w-5 sm:h-5" />,
-            color: "border-l-cosmic-secondary",
-            gradient: "from-cosmic-secondary/10 via-cosmic-secondary/5 to-transparent"
+            year: "2022",
+            title: "Frontend Mastery",
+            description: "Mastered React & built complex frontend applications",
+            icon: <Brain className="w-4 h-4 sm:w-5 sm:h-5" />,
+            color: "border-l-cyan-500",
+            gradient: "from-cyan-500/10 via-cyan-500/5 to-transparent"
         },
         {
-            year: "2 Projects",
-            role: "Enterprise Level Systems",
-            place: "Production-Grade MERN & PREN Applications",
-            icon: <Target className="w-4 h-4 sm:w-5 sm:h-5" />,
-            color: "border-l-cosmic-accent",
-            gradient: "from-cosmic-accent/10 via-cosmic-accent/5 to-transparent"
-        },
-        {
-            year: "15+ Projects",
-            role: "Production-Ready Applications",
-            place: "Full-Stack Web Solutions",
-            icon: <Rocket className="w-4 h-4 sm:w-5 sm:h-5" />,
+            year: "2023",
+            title: "Backend Development",
+            description: "Learned Express, MongoDB, Firebase - Became Junior Developer",
+            icon: <Database className="w-4 h-4 sm:w-5 sm:h-5" />,
             color: "border-l-orange-500",
             gradient: "from-orange-500/10 via-orange-500/5 to-transparent"
         },
         {
-            year: "Continuous",
-            role: "Lifelong Learner",
-            place: "Always Updating Skills & Learning New Technologies",
-            icon: <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />,
-            color: "border-l-orange-500",
-            gradient: "from-yellow-500/10 via-yellow-500/5 to-transparent"
+            year: "2024-2025",
+            title: "Full Stack Evolution",
+            description: "Mastered TypeScript, Redux, Next.js, PostgreSQL, Prisma & industry architecture",
+            icon: <Rocket className="w-4 h-4 sm:w-5 sm:h-5" />,
+            color: "border-l-cosmic-accent",
+            gradient: "from-cosmic-accent/10 via-cosmic-accent/5 to-transparent"
         }
     ];
 
-    const expertiseAreas = [
-        { icon: <Layers className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Full Stack Architecture", desc: "End-to-end system design", color: "text-cosmic-primary" },
-        { icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Authentication Systems", desc: "Multi-role security", color: "text-cosmic-secondary" },
-        { icon: <Zap className="w-4 h-4 sm:w-5 sm:h-5" />, title: "High-performance APIs", desc: "Optimized backend services", color: "text-cosmic-accent" },
-        { icon: <Database className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Database Design", desc: "SQL & NoSQL optimization", color: "text-cosmic-primary" },
-        { icon: <Globe className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Scalable Applications", desc: "Cloud-ready solutions", color: "text-cosmic-secondary" },
-        { icon: <Rocket className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Modern Stack Implementation", desc: "Latest tech adoption", color: "text-cosmic-accent" },
+    const personalityTraits = [
+        { icon: <BrainCircuit className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Adaptable", desc: "Thrives in any environment", color: "text-blue-400" },
+        { icon: <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Selectively Social", desc: "Introvert/Extrovert balance", color: "text-purple-400" },
+        { icon: <TargetIcon className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Solution-Focused", desc: "Direct & effective communication", color: "text-green-400" },
+        { icon: <Users2 className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Team Player", desc: "Great with close colleagues", color: "text-cyan-400" },
+        { icon: <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Continuous Learner", desc: "Always improving skills", color: "text-orange-400" },
+        { icon: <Coffee className="w-4 h-4 sm:w-5 sm:h-5" />, title: "Relaxed Professional", desc: "Calm under pressure", color: "text-yellow-400" },
+    ];
+
+    const hobbies = [
+        { icon: <GamepadIcon className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Gaming", desc: "Strategy & adventure games", color: "from-blue-500 to-cyan-500" },
+        { icon: <Music className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Music", desc: "All genres, coding companion", color: "from-purple-500 to-pink-500" },
+        { icon: <Users2 className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Socializing", desc: "Hangouts with close friends", color: "from-green-500 to-emerald-500" },
+        { icon: <Palette className="w-5 h-5 sm:w-6 sm:h-6" />, title: "Tour", desc: "Traveling to new places", color: "from-orange-500 to-yellow-500" },
     ];
 
     return (
@@ -119,32 +145,6 @@ const AboutSection = () => {
                 }} />
             </div>
 
-            {/* Floating Particles - Responsive */}
-            {[...Array(6)].map((_, i) => (
-                <motion.div
-                    key={i}
-                    className="absolute rounded-full bg-gradient-to-r from-cosmic-primary/5 sm:from-cosmic-primary/10 to-cosmic-secondary/5 sm:to-cosmic-secondary/10"
-                    animate={{
-                        y: [0, -20, 0],
-                        x: [0, Math.sin(i) * 15, 0],
-                        scale: [1, 1.05, 1],
-                    }}
-                    transition={{
-                        duration: 4 + i,
-                        repeat: Infinity,
-                        delay: i * 0.5,
-                        ease: "easeInOut"
-                    }}
-                    style={{
-                        width: `${15 + (i * 3)}px`,
-                        height: `${15 + (i * 3)}px`,
-                        left: `${10 + (i * 15)}%`,
-                        top: `${10 + (i * 12)}%`,
-                        filter: 'blur(6px) sm:blur(8px)'
-                    }}
-                />
-            ))}
-
             <div className="container mx-auto px-4 sm:px-6 relative z-10">
                 {/* Section Header with Enhanced Animation - Responsive */}
                 <motion.div
@@ -166,9 +166,9 @@ const AboutSection = () => {
                             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                             className="mr-2 sm:mr-3"
                         >
-                            <Star className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
+                            <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
                         </motion.div>
-                        <span className="text-xs sm:text-sm md:text-base font-semibold tracking-wide">ABOUT THE DEVELOPER</span>
+                        <span className="text-xs sm:text-sm md:text-base font-semibold tracking-wide">GET TO KNOW ME</span>
                         <motion.div
                             animate={{ rotate: -360 }}
                             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
@@ -186,11 +186,11 @@ const AboutSection = () => {
                         className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-heading font-bold mb-4 sm:mb-6"
                     >
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-cosmic-primary via-white to-cosmic-secondary">
-                            Behind The
+                            The Person
                         </span>
                         <br />
                         <span className="text-gradient-primary relative inline-block mt-1 sm:mt-2">
-                            Code
+                            Behind The Code
                             <motion.span
                                 animate={{ width: ["0%", "100%", "0%"] }}
                                 transition={{ duration: 3, repeat: Infinity }}
@@ -206,9 +206,9 @@ const AboutSection = () => {
                         transition={{ delay: 0.3, duration: 0.6 }}
                         className="text-base sm:text-lg md:text-xl text-cosmic-text-secondary max-w-3xl mx-auto leading-relaxed px-2 sm:px-0"
                     >
-                        A passionate developer with <span className="text-cosmic-primary font-semibold">3+ years</span> of hands-on experience
-                        crafting <span className="text-cosmic-secondary font-semibold">scalable solutions</span> and
-                        <span className="text-cosmic-accent font-semibold"> industry-standard systems</span>.
+                        A passionate developer who codes with <span className="text-cosmic-primary font-semibold">heart</span>,
+                        solves problems with <span className="text-cosmic-secondary font-semibold">logic</span>, and
+                        grows through <span className="text-cosmic-accent font-semibold">every challenge</span>.
                     </motion.p>
                 </motion.div>
 
@@ -241,19 +241,13 @@ const AboutSection = () => {
                                 </span>
                             </div>
                             <h4 className="text-xs sm:text-sm md:text-base font-semibold mb-1">{stat.label}</h4>
-                            <p className="text-xs text-cosmic-text-secondary/70 sm:text-cosmic-text-secondary">
-                                {stat.label.includes("Experience") && "Professional Development"}
-                                {stat.label.includes("Projects") && "Successfully Delivered"}
-                                {stat.label.includes("Technologies") && "Mastered"}
-                                {stat.label.includes("Database") && "Production Ready"}
-                            </p>
                         </motion.div>
                     ))}
                 </motion.div>
 
                 {/* Main Content Grid - Responsive */}
                 <div className="grid lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-                    {/* Left Column - Personal Details with Tabs */}
+                    {/* Left Column - Tabs Content */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -266,9 +260,9 @@ const AboutSection = () => {
                                 {/* Tabs - Responsive */}
                                 <div className="flex border-b border-white/10 mb-6 md:mb-8 overflow-x-auto">
                                     {[
-                                        { id: "personal", label: "Personal", icon: <Users className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                                        { id: "technical", label: "Technical", icon: <Code2 className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                                        { id: "education", label: "Education", icon: <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4" /> }
+                                        { id: "journey", label: "My Journey", icon: <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" /> },
+                                        { id: "personality", label: "Personality", icon: <BrainCircuit className="w-3 h-3 sm:w-4 sm:h-4" /> },
+                                        { id: "hobbies", label: "Hobbies", icon: <Heart className="w-3 h-3 sm:w-4 sm:h-4" /> }
                                     ].map((tab) => (
                                         <button
                                             key={tab.id}
@@ -294,77 +288,51 @@ const AboutSection = () => {
                                         transition={{ duration: 0.3 }}
                                         className="space-y-4 sm:space-y-6"
                                     >
-                                        {activeTab === "personal" && (
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                                                <div className="space-y-3 sm:space-y-4">
-                                                    <motion.div
-                                                        whileHover={{ scale: 1.02, y: -2 }}
-                                                        className="flex items-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-cosmic-primary/5 to-transparent border border-cosmic-primary/10"
-                                                    >
-                                                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-cosmic-primary/20 to-cosmic-secondary/20 flex items-center justify-center mr-3 sm:mr-4">
-                                                            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-cosmic-primary" />
-                                                        </div>
-                                                        <div>
-                                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">Birthday</p>
-                                                            <p className="text-sm sm:text-base md:text-lg font-semibold">19 December 2004</p>
-                                                        </div>
-                                                    </motion.div>
-                                                    <motion.div
-                                                        whileHover={{ scale: 1.02, y: -2 }}
-                                                        className="flex items-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-cosmic-secondary/5 to-transparent border border-cosmic-secondary/10"
-                                                    >
-                                                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-cosmic-secondary/20 to-cosmic-accent/20 flex items-center justify-center mr-3 sm:mr-4">
-                                                            <MapPin className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-cosmic-secondary" />
-                                                        </div>
-                                                        <div>
-                                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">Location</p>
-                                                            <p className="text-sm sm:text-base md:text-lg font-semibold">Rangpur, Bangladesh</p>
-                                                        </div>
-                                                    </motion.div>
-                                                </div>
+                                        {/* Journey Tab */}
+                                        {activeTab === "journey" && (
+                                            <div className="space-y-6">
                                                 <div className="p-4 sm:p-6 rounded-lg sm:rounded-xl bg-gradient-to-br from-cosmic-dark/50 to-cosmic-darker/50 border border-white/10">
-                                                    <h4 className="text-sm sm:text-base md:text-lg font-bold mb-3 sm:mb-4 flex items-center gap-2">
-                                                        <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
-                                                        Education
+                                                    <h4 className="text-lg sm:text-xl font-bold mb-4 flex items-center gap-3">
+                                                        <TargetIcon className="w-5 h-5 sm:w-6 sm:h-6 text-cosmic-accent" />
+                                                        My Programming Journey
                                                     </h4>
-                                                    <div className="space-y-2 sm:space-y-3">
-                                                        <div>
-                                                            <p className="text-sm sm:text-base md:text-lg font-semibold">Diploma in CSE</p>
-                                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">Rangpur Polytechnic Institute</p>
-                                                            <p className="text-xs text-cosmic-text-secondary/70 mt-1">Graduating 2025</p>
-                                                        </div>
-                                                        <div className="pt-2 sm:pt-3 border-t border-white/10">
-                                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">
-                                                                Specialized in Full Stack Development with hands-on projects
-                                                                in modern web technologies.
-                                                            </p>
-                                                        </div>
-                                                    </div>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed mb-6">
+                                                        My coding adventure began in <span className="text-cosmic-primary font-semibold">2019</span> with HTML and CSS.
+                                                        What started as curiosity turned into passion, evolving through Bootstrap and JavaScript in <span className="text-cosmic-secondary font-semibold">2020</span>.
+                                                    </p>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed mb-6">
+                                                        In <span className="text-purple-400 font-semibold">2021</span>, I formalized my education with a Diploma in Computer Science & Engineering.
+                                                        <span className="text-cyan-400 font-semibold"> 2022</span> was the year of React mastery, building complex frontend applications.
+                                                    </p>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed">
+                                                        <span className="text-orange-400 font-semibold">2023</span> marked my transition to full-stack with Express, MongoDB, and Firebase.
+                                                        Now, I&apos;ve evolved into a <span className="text-cosmic-accent font-semibold">confident full-stack developer</span> mastering TypeScript, Next.js, PostgreSQL, Prisma, and industry-standard architectures.
+                                                    </p>
                                                 </div>
-                                            </div>
-                                        )}
 
-                                        {activeTab === "technical" && (
-                                            <div className="space-y-4 sm:space-y-6">
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                                                    {expertiseAreas.map((area, index) => (
+                                                <div className="space-y-4 sm:space-y-6">
+                                                    {journeyTimeline.map((step, index) => (
                                                         <motion.div
-                                                            key={area.title}
-                                                            initial={{ opacity: 0, y: 15 }}
-                                                            animate={{ opacity: 1, y: 0 }}
+                                                            key={index}
+                                                            initial={{ opacity: 0, x: -15 }}
+                                                            whileInView={{ opacity: 1, x: 0 }}
+                                                            viewport={{ once: true }}
                                                             transition={{ delay: index * 0.1 }}
                                                             whileHover={{ scale: 1.02, y: -2 }}
-                                                            className="p-3 sm:p-4 rounded-lg sm:rounded-xl glass-effect border border-white/5"
+                                                            className={`p-3 sm:p-4 rounded-lg sm:rounded-xl border-l-4 ${step.color} bg-gradient-to-r ${step.gradient}`}
                                                         >
-                                                            <div className="flex items-start gap-2 sm:gap-3">
-                                                                <div className={`p-1.5 sm:p-2 rounded-lg ${area.color.replace('text-', 'bg-')}/10`}>
-                                                                    <div className={area.color}>
-                                                                        {area.icon}
-                                                                    </div>
+                                                            <div className="flex items-start gap-3 sm:gap-4">
+                                                                <div className="p-2 sm:p-3 rounded-full bg-white/10">
+                                                                    {step.icon}
                                                                 </div>
-                                                                <div>
-                                                                    <h4 className="text-sm sm:text-base font-semibold mb-1">{area.title}</h4>
-                                                                    <p className="text-xs sm:text-sm text-cosmic-text-secondary">{area.desc}</p>
+                                                                <div className="flex-1">
+                                                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
+                                                                        <h5 className="text-base sm:text-lg font-bold">{step.title}</h5>
+                                                                        <span className="px-2 sm:px-3 py-1 rounded-full bg-white/5 text-xs sm:text-sm font-medium mt-1 sm:mt-0">
+                                                                            {step.year}
+                                                                        </span>
+                                                                    </div>
+                                                                    <p className="text-sm text-cosmic-text-secondary">{step.description}</p>
                                                                 </div>
                                                             </div>
                                                         </motion.div>
@@ -373,77 +341,111 @@ const AboutSection = () => {
                                             </div>
                                         )}
 
-                                        {activeTab === "education" && (
-                                            <div className="space-y-4 sm:space-y-6">
-                                                <motion.div
-                                                    whileHover={{ scale: 1.02 }}
-                                                    className="p-4 sm:p-6 rounded-lg sm:rounded-xl bg-gradient-to-br from-cosmic-primary/5 to-cosmic-secondary/5 border border-white/10"
-                                                >
-                                                    <h4 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Learning Journey</h4>
-                                                    <div className="space-y-3 sm:space-y-4">
-                                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 rounded-lg bg-white/5">
-                                                            <div>
-                                                                <p className="text-sm sm:text-base md:text-lg font-semibold">Diploma in Computer Science & Engineering</p>
-                                                                <p className="text-xs sm:text-sm text-cosmic-text-secondary">Rangpur Polytechnic Institute</p>
+                                        {/* Personality Tab */}
+                                        {activeTab === "personality" && (
+                                            <div className="space-y-6">
+                                                <div className="p-4 sm:p-6 rounded-lg sm:rounded-xl bg-gradient-to-br from-cosmic-dark/50 to-cosmic-darker/50 border border-white/10">
+                                                    <h4 className="text-lg sm:text-xl font-bold mb-4 flex items-center gap-3">
+                                                        <Users2 className="w-5 h-5 sm:w-6 sm:h-6 text-cosmic-primary" />
+                                                        My Personality & Work Style
+                                                    </h4>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed mb-4">
+                                                        I&apos;m <span className="text-blue-400 font-semibold">selectively social</span> - an introvert with new people, but completely
+                                                        extroverted with those I&apos;m close to. I don&apos;t shy away from conversations when needed,
+                                                        but I don&apos;t initiate unnecessary small talk either.
+                                                    </p>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed mb-4">
+                                                        What defines me is my <span className="text-green-400 font-semibold">adaptability</span>. I can match any environment,
+                                                        work with diverse teams, and thrive under different circumstances. I&apos;m not a public speaker,
+                                                        but I communicate effectively one-on-one or in small groups.
+                                                    </p>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed">
+                                                        In work, I love <span className="text-orange-400 font-semibold">challenging projects</span> that push my limits and
+                                                        teach me new things. Every obstacle is an opportunity to grow.
+                                                    </p>
+                                                </div>
+
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                                                    {personalityTraits.map((trait, index) => (
+                                                        <motion.div
+                                                            key={trait.title}
+                                                            initial={{ opacity: 0, y: 15 }}
+                                                            animate={{ opacity: 1, y: 0 }}
+                                                            transition={{ delay: index * 0.1 }}
+                                                            whileHover={{ scale: 1.03, y: -3 }}
+                                                            className="p-3 sm:p-4 rounded-lg sm:rounded-xl glass-effect border border-white/5"
+                                                        >
+                                                            <div className="flex items-start gap-2 sm:gap-3">
+                                                                <div className={`p-1.5 sm:p-2 rounded-lg ${trait.color.replace('text-', 'bg-')}/10`}>
+                                                                    <div className={trait.color}>
+                                                                        {trait.icon}
+                                                                    </div>
+                                                                </div>
+                                                                <div>
+                                                                    <h4 className="text-sm sm:text-base font-semibold mb-1">{trait.title}</h4>
+                                                                    <p className="text-xs sm:text-sm text-cosmic-text-secondary">{trait.desc}</p>
+                                                                </div>
                                                             </div>
-                                                            <span className="mt-2 sm:mt-0 px-2 sm:px-3 py-1 rounded-full bg-cosmic-primary/10 text-cosmic-primary text-xs sm:text-sm font-medium">
-                                                                2023-2025
-                                                            </span>
-                                                        </div>
-                                                        <div className="text-xs sm:text-sm text-cosmic-text-secondary">
-                                                            <p>
-                                                                Comprehensive education covering software development,
-                                                                database management, web technologies, and system architecture
-                                                                with practical project experience.
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </motion.div>
+                                                        </motion.div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {/* Hobbies Tab */}
+                                        {activeTab === "hobbies" && (
+                                            <div className="space-y-6">
+                                                <div className="p-4 sm:p-6 rounded-lg sm:rounded-xl bg-gradient-to-br from-cosmic-dark/50 to-cosmic-darker/50 border border-white/10">
+                                                    <h4 className="text-lg sm:text-xl font-bold mb-4 flex items-center gap-3">
+                                                        <GamepadIcon className="w-5 h-5 sm:w-6 sm:h-6 text-cosmic-secondary" />
+                                                        Life Beyond Code
+                                                    </h4>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed">
+                                                        When I&apos;m not building digital solutions, you&apos;ll find me immersed in
+                                                        <span className="text-blue-400 font-semibold"> gaming adventures</span>, discovering new
+                                                        <span className="text-purple-400 font-semibold"> music</span> across all genres, or
+                                                        <span className="text-green-400 font-semibold"> hanging out with close friends</span>.
+                                                    </p>
+                                                    <p className="text-sm sm:text-base text-cosmic-text-secondary leading-relaxed mt-4">
+                                                        These activities recharge my creativity and keep me balanced.
+                                                        Gaming teaches me strategy, music fuels my focus during coding sessions,
+                                                        and social connections keep me grounded.
+                                                    </p>
+                                                </div>
+
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                                                    {hobbies.map((hobby, index) => (
+                                                        <motion.div
+                                                            key={hobby.title}
+                                                            initial={{ opacity: 0, scale: 0.9 }}
+                                                            whileInView={{ opacity: 1, scale: 1 }}
+                                                            viewport={{ once: true }}
+                                                            transition={{ delay: index * 0.1 }}
+                                                            whileHover={{ scale: 1.05, y: -5 }}
+                                                            className="relative overflow-hidden rounded-xl sm:rounded-2xl group"
+                                                        >
+                                                            <div className={`absolute inset-0 bg-gradient-to-br ${hobby.color} opacity-20 group-hover:opacity-30 transition-opacity duration-300`} />
+                                                            <div className="relative p-4 sm:p-6 glass-effect border border-white/10 h-full">
+                                                                <div className="flex flex-col items-center text-center">
+                                                                    <div className={`p-3 sm:p-4 rounded-full bg-gradient-to-br ${hobby.color} mb-3 sm:mb-4`}>
+                                                                        {hobby.icon}
+                                                                    </div>
+                                                                    <h4 className="text-base sm:text-lg font-bold mb-1 sm:mb-2">{hobby.title}</h4>
+                                                                    <p className="text-xs sm:text-sm text-cosmic-text-secondary">{hobby.desc}</p>
+                                                                </div>
+                                                            </div>
+                                                        </motion.div>
+                                                    ))}
+                                                </div>
                                             </div>
                                         )}
                                     </motion.div>
                                 </AnimatePresence>
-
-                                {/* Experience Timeline */}
-                                <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-white/10">
-                                    <h4 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2">
-                                        <Briefcase className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-secondary" />
-                                        Experience Timeline
-                                    </h4>
-                                    <div className="space-y-4 sm:space-y-6">
-                                        {experiences.map((exp, index) => (
-                                            <motion.div
-                                                key={index}
-                                                initial={{ opacity: 0, x: -15 }}
-                                                whileInView={{ opacity: 1, x: 0 }}
-                                                viewport={{ once: true }}
-                                                transition={{ delay: index * 0.2 }}
-                                                whileHover={{ scale: 1.02, y: -2 }}
-                                                className={`p-3 sm:p-4 rounded-lg sm:rounded-xl border-l-4 ${exp.color} bg-gradient-to-r ${exp.gradient}`}
-                                            >
-                                                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-                                                    <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-0">
-                                                        <div className="p-1.5 sm:p-2 rounded-full bg-white/5">
-                                                            {exp.icon}
-                                                        </div>
-                                                        <div>
-                                                            <h5 className="text-sm sm:text-base md:text-lg font-bold">{exp.role}</h5>
-                                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">{exp.place}</p>
-                                                        </div>
-                                                    </div>
-                                                    <span className="px-2 sm:px-3 py-1 rounded-full bg-white/5 text-xs sm:text-sm font-medium">
-                                                        {exp.year}
-                                                    </span>
-                                                </div>
-                                            </motion.div>
-                                        ))}
-                                    </div>
-                                </div>
                             </CardContent>
                         </Card>
                     </motion.div>
 
-                    {/* Right Column - Experience Timeline */}
+                    {/* Right Column - Additional Info */}
                     <motion.div
                         initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -451,92 +453,93 @@ const AboutSection = () => {
                         transition={{ duration: 0.5, type: "spring", delay: 0.2 }}
                         className="space-y-4 sm:space-y-6 md:space-y-8"
                     >
-                        {/* Experience Card */}
+                        {/* Personal Info Card */}
                         <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg overflow-hidden">
                             <CardContent className="p-4 sm:p-6 md:p-8">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8">
-                                    <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-2 sm:gap-3 mb-2 sm:mb-0">
+                                <div className="flex items-center justify-between mb-6 md:mb-8">
+                                    <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-2 sm:gap-3">
                                         <motion.div
                                             animate={{ rotate: [0, 360] }}
                                             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                                         >
-                                            <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-cosmic-secondary" />
+                                            <Users2 className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-cosmic-primary" />
                                         </motion.div>
-                                        <span className="text-gradient-accent text-lg sm:text-xl md:text-2xl">Development Journey</span>
+                                        <span className="text-gradient-primary text-lg sm:text-xl md:text-2xl">Personal Info</span>
                                     </h3>
-                                    <div className="px-2 sm:px-3 py-1 rounded-full bg-gradient-to-r from-cosmic-accent/10 to-cosmic-primary/10">
-                                        <span className="text-xs font-semibold text-cosmic-accent">TIMELINE</span>
-                                    </div>
                                 </div>
 
-                                {/* Animated Timeline */}
-                                <div className="space-y-6 md:space-y-8 relative">
-                                    {/* Timeline Line */}
-                                    <div className="absolute left-4 sm:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cosmic-primary/30 via-cosmic-secondary/30 to-cosmic-accent/30" />
+                                <div className="space-y-4 sm:space-y-6">
+                                    <motion.div
+                                        whileHover={{ scale: 1.02, y: -2 }}
+                                        className="flex items-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-cosmic-primary/5 to-transparent border border-cosmic-primary/10"
+                                    >
+                                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-cosmic-primary/20 to-cosmic-secondary/20 flex items-center justify-center mr-3 sm:mr-4">
+                                            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-cosmic-primary" />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">Birthday</p>
+                                            <p className="text-sm sm:text-base md:text-lg font-semibold">19 December 2004</p>
+                                        </div>
+                                    </motion.div>
 
-                                    {experiences.map((exp, index) => (
-                                        <motion.div
-                                            key={index}
-                                            initial={{ opacity: 0, x: 15 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            viewport={{ once: true }}
-                                            transition={{ delay: index * 0.2 }}
-                                            className="flex items-start relative"
-                                        >
-                                            {/* Timeline Dot */}
-                                            <motion.div
-                                                animate={{ scale: [1, 1.2, 1] }}
-                                                transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
-                                                className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full ${exp.color === "border-l-cosmic-primary" ? "bg-gradient-to-r from-cosmic-primary/20 to-cosmic-primary/5" : exp.color === "border-l-cosmic-secondary" ? "bg-gradient-to-r from-cosmic-secondary/20 to-cosmic-secondary/5" : "bg-gradient-to-r from-cosmic-accent/20 to-cosmic-accent/5"} flex items-center justify-center mr-3 sm:mr-4 relative z-10`}
-                                            >
-                                                <div className="text-white">
-                                                    {exp.icon}
-                                                </div>
-                                                <div className="absolute inset-0 rounded-full animate-ping opacity-20" />
-                                            </motion.div>
+                                    <motion.div
+                                        whileHover={{ scale: 1.02, y: -2 }}
+                                        className="flex items-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-cosmic-secondary/5 to-transparent border border-cosmic-secondary/10"
+                                    >
+                                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-cosmic-secondary/20 to-cosmic-accent/20 flex items-center justify-center mr-3 sm:mr-4">
+                                            <MapPin className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-cosmic-secondary" />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">Location</p>
+                                            <p className="text-sm sm:text-base md:text-lg font-semibold">Rangpur, Bangladesh</p>
+                                        </div>
+                                    </motion.div>
 
-                                            <div className="flex-1">
-                                                <div className="flex items-center mb-1 sm:mb-2">
-                                                    <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-cosmic-primary/10 to-cosmic-secondary/10 text-cosmic-primary text-xs sm:text-sm font-bold mr-2 sm:mr-3">
-                                                        {exp.year}
-                                                    </span>
-                                                </div>
-                                                <h4 className="text-sm sm:text-base md:text-xl font-bold mb-1">{exp.role}</h4>
-                                                <p className="text-xs sm:text-sm text-cosmic-text-secondary">{exp.place}</p>
-                                            </div>
-                                        </motion.div>
-                                    ))}
+                                    <motion.div
+                                        whileHover={{ scale: 1.02, y: -2 }}
+                                        className="flex items-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-gradient-to-r from-cosmic-accent/5 to-transparent border border-cosmic-accent/10"
+                                    >
+                                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-cosmic-accent/20 to-cosmic-primary/20 flex items-center justify-center mr-3 sm:mr-4">
+                                            <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-cosmic-accent" />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">Education</p>
+                                            <p className="text-sm sm:text-base md:text-lg font-semibold">Diploma in CSE</p>
+                                            <p className="text-xs text-cosmic-text-secondary/70">Rangpur Polytechnic Institute</p>
+                                        </div>
+                                    </motion.div>
                                 </div>
 
-                                {/* Expertise Highlights */}
-                                <div className="mt-6 sm:mt-8 md:mt-10 pt-6 sm:pt-8 border-t border-white/10">
-                                    <h4 className="text-base sm:text-lg font-bold mb-4 sm:mb-6 flex items-center gap-2">
+                                {/* Current Focus */}
+                                <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-white/10">
+                                    <h4 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 flex items-center gap-2">
                                         <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
-                                        Core Expertise
+                                        What I Love in Work
                                     </h4>
-                                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                                        {expertiseAreas.map((point, index) => (
-                                            <motion.div
-                                                key={index}
-                                                initial={{ opacity: 0, scale: 0.9 }}
+                                    <p className="text-sm text-cosmic-text-secondary mb-3">
+                                        I thrive on <span className="text-cosmic-primary font-semibold">challenges</span> that push my boundaries.
+                                        Each new problem is an opportunity to learn and grow.
+                                    </p>
+                                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                                        {["Complex Problems", "Learning Opportunities", "Innovative Solutions", "Technical Challenges"].map((item, index) => (
+                                            <motion.span
+                                                key={item}
+                                                initial={{ opacity: 0, scale: 0 }}
                                                 whileInView={{ opacity: 1, scale: 1 }}
                                                 viewport={{ once: true }}
                                                 transition={{ delay: index * 0.1 }}
-                                                whileHover={{ scale: 1.05 }}
-                                                className="flex items-center gap-1 sm:gap-2 p-2 sm:p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-all duration-300"
+                                                whileHover={{ scale: 1.1, y: -2 }}
+                                                className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass-effect text-xs sm:text-sm font-medium hover:bg-gradient-to-r hover:from-cosmic-primary/20 hover:to-cosmic-secondary/20 transition-all duration-300 cursor-pointer border border-white/5"
                                             >
-                                                <div className={`${point.color}`}>
-                                                    {point.icon}
-                                                </div>
-                                                <span className="text-xs sm:text-sm font-medium">{point.title}</span>
-                                            </motion.div>
+                                                {item}
+                                            </motion.span>
                                         ))}
                                     </div>
                                 </div>
                             </CardContent>
                         </Card>
 
-                        {/* Tech Focus Card with Glow Effect */}
+                        {/* Philosophy Card */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -547,37 +550,85 @@ const AboutSection = () => {
                             <div className="absolute -inset-1 bg-gradient-to-r from-cosmic-primary/10 sm:from-cosmic-primary/20 via-cosmic-secondary/10 sm:via-cosmic-secondary/20 to-cosmic-accent/10 sm:to-cosmic-accent/20 rounded-lg sm:rounded-xl md:rounded-2xl blur-lg sm:blur-xl opacity-50 sm:opacity-70 animate-pulse-slow" />
                             <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg relative">
                                 <CardContent className="p-4 sm:p-6">
-                                    <h4 className="text-sm sm:text-base md:text-lg font-bold mb-3 sm:mb-4 flex items-center gap-2">
-                                        <motion.div
-                                            animate={{ rotate: 360 }}
-                                            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                                        >
-                                            <Rocket className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
-                                        </motion.div>
-                                        Current Focus Stack
-                                    </h4>
-                                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                                        {["Next.js 15", "TypeScript 5", "Node.js 20", "PostgreSQL", "MongoDB", "Prisma 5", "React 18", "Redux Toolkit", "Tailwind CSS", "Express.js", "GraphQL", "AWS"].map((tech, index) => (
-                                            <motion.span
-                                                key={tech}
-                                                initial={{ opacity: 0, scale: 0 }}
-                                                whileInView={{ opacity: 1, scale: 1 }}
-                                                viewport={{ once: true }}
-                                                transition={{ delay: index * 0.05 }}
-                                                whileHover={{ scale: 1.1, y: -2 }}
-                                                className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass-effect text-xs sm:text-sm font-medium hover:bg-gradient-to-r hover:from-cosmic-primary/20 hover:to-cosmic-secondary/20 transition-all duration-300 cursor-pointer border border-white/5"
+                                    <div className="flex items-center justify-between mb-3 sm:mb-4">
+                                        <h4 className="text-sm sm:text-base md:text-lg font-bold flex items-center gap-2">
+                                            <motion.div
+                                                animate={{ rotate: 360 }}
+                                                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
                                             >
-                                                {tech}
-                                            </motion.span>
-                                        ))}
+                                                <TargetIcon className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-primary" />
+                                            </motion.div>
+                                            Development Philosophy
+                                        </h4>
+                                    </div>
+
+                                    <div className="space-y-3 sm:space-y-4">
+                                        <div className="flex items-start gap-2 sm:gap-3">
+                                            <div className="p-1.5 sm:p-2 rounded-full bg-gradient-to-r from-cosmic-primary/20 to-cosmic-secondary/20 mt-0.5">
+                                                <Code2 className="w-3 h-3 sm:w-4 sm:h-4 text-cosmic-primary" />
+                                            </div>
+                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">
+                                                <span className="text-white font-medium">Code with Purpose:</span> Every line should solve real problems
+                                            </p>
+                                        </div>
+
+                                        <div className="flex items-start gap-2 sm:gap-3">
+                                            <div className="p-1.5 sm:p-2 rounded-full bg-gradient-to-r from-cosmic-secondary/20 to-cosmic-accent/20 mt-0.5">
+                                                <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 text-cosmic-secondary" />
+                                            </div>
+                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">
+                                                <span className="text-white font-medium">Learn Constantly:</span> Technology evolves, and so should I
+                                            </p>
+                                        </div>
+
+                                        <div className="flex items-start gap-2 sm:gap-3">
+                                            <div className="p-1.5 sm:p-2 rounded-full bg-gradient-to-r from-cosmic-accent/20 to-cosmic-primary/20 mt-0.5">
+                                                <Shield className="w-3 h-3 sm:w-4 sm:h-4 text-cosmic-accent" />
+                                            </div>
+                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">
+                                                <span className="text-white font-medium">Build for Impact:</span> Create solutions that matter
+                                            </p>
+                                        </div>
                                     </div>
                                 </CardContent>
                             </Card>
                         </motion.div>
+
+                        {/* Quick Facts */}
+                        <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg">
+                            <CardContent className="p-4 sm:p-6">
+                                <h4 className="text-sm sm:text-base md:text-lg font-bold mb-3 sm:mb-4 flex items-center gap-2">
+                                    <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
+                                    Quick Facts About Me
+                                </h4>
+                                <ul className="space-y-2 sm:space-y-3">
+                                    {[
+                                        "Started coding at 15 years old",
+                                        "Self-taught most advanced technologies",
+                                        "Love clean, maintainable code",
+                                        "Believe in work-life balance",
+                                        "Always curious about new tech",
+                                        "Value deep work over busy work"
+                                    ].map((fact, index) => (
+                                        <motion.li
+                                            key={fact}
+                                            initial={{ opacity: 0, x: -10 }}
+                                            whileInView={{ opacity: 1, x: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: index * 0.05 }}
+                                            className="flex items-center gap-2 text-xs sm:text-sm text-cosmic-text-secondary"
+                                        >
+                                            <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gradient-to-r from-cosmic-primary to-cosmic-secondary" />
+                                            {fact}
+                                        </motion.li>
+                                    ))}
+                                </ul>
+                            </CardContent>
+                        </Card>
                     </motion.div>
                 </div>
 
-                {/* Philosophy Section with Enhanced Visuals - Responsive */}
+                {/* Final Quote Section */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -586,14 +637,6 @@ const AboutSection = () => {
                     className="mt-8 sm:mt-12 md:mt-16 lg:mt-20"
                 >
                     <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg overflow-hidden relative group">
-                        {/* Animated Background Pattern */}
-                        <div className="absolute inset-0 opacity-5 sm:opacity-10">
-                            <div className="absolute inset-0" style={{
-                                backgroundImage: `radial-gradient(circle at 25% 25%, rgba(108, 99, 255, 0.2) 0%, transparent 50%),
-                                                  radial-gradient(circle at 75% 75%, rgba(54, 209, 220, 0.2) 0%, transparent 50%)`,
-                            }} />
-                        </div>
-
                         <CardContent className="p-6 sm:p-8 md:p-10 relative z-10">
                             <div className="text-center max-w-3xl mx-auto">
                                 <motion.div
@@ -601,27 +644,22 @@ const AboutSection = () => {
                                     transition={{ duration: 3, repeat: Infinity }}
                                     className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-r from-cosmic-primary/20 to-cosmic-secondary/20 mb-4 sm:mb-6"
                                 >
-                                    <Target className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-cosmic-primary" />
+                                    <Quote className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-cosmic-primary" />
                                 </motion.div>
 
                                 <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
-                                    <span className="text-gradient-primary">Developer</span>{" "}
-                                    <span className="text-gradient-accent">Philosophy</span>
+                                    <span className="text-gradient-primary">My Mantra</span>
                                 </h3>
 
-                                <p className="text-sm sm:text-base md:text-xl text-cosmic-text-secondary leading-relaxed mb-6 sm:mb-8">
-                                    With <span className="text-cosmic-primary font-bold">3+ years</span> of intensive coding experience,
-                                    I&apos;ve mastered both <span className="text-cosmic-secondary font-bold">MERN</span> and
-                                    <span className="text-cosmic-accent font-bold"> PREN</span> stacks, building
-                                    <span className="text-gradient-primary font-bold"> industry-standard systems</span> with complex architectures
-                                    including <span className="text-cosmic-primary">multi-role authentication</span>,
-                                    <span className="text-cosmic-secondary"> scalable APIs</span>, and
-                                    <span className="text-cosmic-accent"> high-performance frontends</span>.
+                                <p className="text-sm sm:text-base md:text-xl text-cosmic-text-secondary leading-relaxed mb-6 sm:mb-8 italic">
+                                    Code is not just about making things work—it&apos;s about creating solutions that make life better,
+                                    learning with every challenge, and growing with every line written.
                                 </p>
 
-                                <div className="inline-flex items-center px-4 sm:px-5 py-2 sm:py-3 rounded-full bg-gradient-to-r from-cosmic-primary/10 to-cosmic-secondary/10 border border-cosmic-primary/20">
+                                <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-3 rounded-full bg-gradient-to-r from-cosmic-primary/10 to-cosmic-secondary/10 border border-cosmic-primary/20">
+                                    <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
                                     <span className="text-xs sm:text-sm md:text-base text-cosmic-text font-semibold">
-                                        Building Tomorrow&apos;s Web Today
+                                        Passionate Developer • Continuous Learner • Problem Solver
                                     </span>
                                 </div>
                             </div>
@@ -632,5 +670,12 @@ const AboutSection = () => {
         </section>
     );
 };
+
+// Add missing Quote icon component
+const Quote = ({ className }: { className?: string }) => (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+    </svg>
+);
 
 export default AboutSection;

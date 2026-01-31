@@ -2,13 +2,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Star, Database, Globe, Code2, Shield, Lock, Users, Package, MapPin, Eye, Cpu, Zap, Server, Network, Clock, Layers, Sparkles } from "lucide-react";
+import { ExternalLink, Github, Eye, Star, Sparkles, Film } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import localeyes from '@/assets/localeyes.jpg'
+import mamaparcel from '@/assets/mamaparcel.jpg'
+import mediamarvels from '@/assets/mediamarvels.jpg'
 
 const ProjectsSection = () => {
     const [hoveredProject, setHoveredProject] = useState<string | null>(null);
+    const router = useRouter();
 
     const projects = [
         {
@@ -18,25 +24,16 @@ const ProjectsSection = () => {
             description: "A sophisticated platform connecting tourists with local guides, featuring intelligent matching, secure booking, and community-driven reviews.",
             tech: ["Next.js 15", "PostgreSQL", "Express", "Prisma", "TypeScript", "Passport.js", "OAuth2", "Redis", "Tailwind"],
             category: "Full Stack PREN",
-            image: "🗺️",
-            features: [
-                "AI-Powered Guide Matching",
-                "Secure Booking System",
-                "Real-time Chat & Notifications",
-                "Review & Rating System",
-                "Multi-language Support"
-            ],
-            security: ["Passport.js Strategies", "OAuth2 Providers", "Session Management", "CSRF Protection", "Data Encryption"],
+            image: localeyes,
             github: "https://github.com/Md-Habibullah/local-eyes-client",
             live: "https://localeyesdb.vercel.app",
             primaryColor: "from-emerald-500 to-teal-500",
             accentColor: "bg-gradient-to-r from-emerald-500/20 to-teal-500/20",
             stats: [
-                { label: "Database Models", value: "12+", icon: <Database className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                { label: "Auth Providers", value: "4+", icon: <Lock className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                { label: "API Routes", value: "30+", icon: <Network className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                { label: "User Types", value: "2", icon: <Users className="w-3 h-3 sm:w-4 sm:h-4" /> }
-            ]
+                { label: "Database Models", value: "12+", color: "text-emerald-400" },
+                { label: "Auth Providers", value: "4+", color: "text-teal-400" },
+            ],
+            detailsPage: "/projects/localeyes"
         },
         {
             id: "parcel",
@@ -45,66 +42,43 @@ const ProjectsSection = () => {
             description: "A comprehensive logistics platform with advanced security, real-time tracking, and multi-vendor management system for parcel delivery services.",
             tech: ["Express.js", "MongoDB", "React", "Redux Toolkit", "Mongoose", "Passport.js", "JWT", "OAuth2", "Socket.io"],
             category: "Full Stack MERN",
-            image: "📦",
-            features: [
-                "Multi-role Authentication (Admin/Vendor/Customer)",
-                "Real-time Parcel Tracking",
-                "Payment Integration",
-                "Advanced Analytics Dashboard",
-                "Secure API Architecture"
-            ],
-            security: ["JWT + Refresh Tokens", "OAuth2 Integration", "Role-based Access Control", "Rate Limiting", "Input Validation"],
+            image: mamaparcel,
             github: "https://github.com/Md-Habibullah/mama-parcel-client-b5a5",
             live: "https://mamaparcel.vercel.app",
             primaryColor: "from-orange-500 to-amber-500",
             accentColor: "bg-gradient-to-r from-orange-500/20 to-amber-500/20",
             stats: [
-                { label: "Authentication Layers", value: "3", icon: <Shield className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                { label: "Database Collections", value: "8+", icon: <Database className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                { label: "API Endpoints", value: "25+", icon: <Server className="w-3 h-3 sm:w-4 sm:h-4" /> },
-                { label: "User Roles", value: "3", icon: <Users className="w-3 h-3 sm:w-4 sm:h-4" /> }
-            ]
+                { label: "Auth Layers", value: "3", color: "text-orange-400" },
+                { label: "API Endpoints", value: "25+", color: "text-amber-400" },
+            ],
+            detailsPage: "/projects/mamaparcel"
+        },
+        {
+            id: "media",
+            title: "Media Marvels",
+            subtitle: "Movie Collection Platform",
+            description: "A comprehensive movie database and collection platform featuring Firebase authentication, movie discovery, and user movie lists.",
+            tech: ["React", "Firebase", "Express.js", "MongoDB", "Node.js", "Tailwind CSS", "JWT", "Axios"],
+            category: "Full Stack MERN",
+            image: mediamarvels,
+            github: "https://github.com/Md-Habibullah/MediaMarvels-client",
+            live: "https://media-marvels.web.app",
+            primaryColor: "from-purple-500 to-pink-500",
+            accentColor: "bg-gradient-to-r from-purple-500/20 to-pink-500/20",
+            stats: [
+                { label: "Movies", value: "1000+", color: "text-purple-400" },
+                { label: "Auth Method", value: "Firebase", color: "text-pink-400" },
+            ],
+            detailsPage: "/projects/media-marvels"
         }
     ];
 
-    const architectureHighlights = [
-        {
-            title: "Secure Authentication",
-            description: "Advanced JWT + Passport.js with OAuth2 integration",
-            projects: ["Both Projects"],
-            icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
-        },
-        {
-            title: "Role-Based Access",
-            description: "Multi-level permission system with middleware protection",
-            projects: ["Both Projects"],
-            icon: <Lock className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
-        },
-        {
-            title: "Database Architecture",
-            description: "Optimized models with relations and indexing",
-            projects: ["Both Projects"],
-            icon: <Database className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
-        },
-        {
-            title: "Real-time Features",
-            description: "WebSocket integration for live updates",
-            projects: ["MamaParcel"],
-            icon: <Zap className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
-        },
-        {
-            title: "Type Safety",
-            description: "Full TypeScript implementation with Prisma",
-            projects: ["LocalEyes"],
-            icon: <Code2 className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
-        },
-        {
-            title: "Scalable API",
-            description: "RESTful architecture with rate limiting",
-            projects: ["Both Projects"],
-            icon: <Server className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+    const handleViewDetails = (projectId: string) => {
+        const project = projects.find(p => p.id === projectId);
+        if (project?.detailsPage) {
+            router.push(project.detailsPage);
         }
-    ];
+    };
 
     return (
         <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-32 relative overflow-hidden">
@@ -119,14 +93,14 @@ const ProjectsSection = () => {
                     transition={{ duration: 6, repeat: Infinity }}
                     className="absolute top-10 sm:top-20 left-4 sm:left-10 text-2xl sm:text-3xl md:text-4xl opacity-10 sm:opacity-20"
                 >
-                    <Package />
+                    <Star />
                 </motion.div>
                 <motion.div
                     animate={{ y: [0, 10, 0] }}
                     transition={{ duration: 7, repeat: Infinity, delay: 1 }}
                     className="absolute bottom-10 sm:bottom-20 right-4 sm:right-10 text-2xl sm:text-3xl md:text-4xl opacity-10 sm:opacity-20"
                 >
-                    <MapPin />
+                    <Film />
                 </motion.div>
             </div>
 
@@ -153,7 +127,7 @@ const ProjectsSection = () => {
                         >
                             <Star className="w-4 h-4 sm:w-5 sm:h-5 text-cosmic-accent" />
                         </motion.div>
-                        <span className="text-xs sm:text-sm md:text-base font-semibold tracking-wide">INDUSTRY PROJECTS</span>
+                        <span className="text-xs sm:text-sm md:text-base font-semibold tracking-wide">PROJECT SHOWCASE</span>
                         <motion.div
                             animate={{ rotate: -360 }}
                             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
@@ -171,11 +145,11 @@ const ProjectsSection = () => {
                         className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-heading font-bold mb-4 sm:mb-6"
                     >
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-cosmic-primary via-white to-cosmic-secondary">
-                            Production
+                            Featured
                         </span>
                         <br />
                         <span className="text-gradient-primary relative inline-block mt-1 sm:mt-2">
-                            Applications
+                            Projects
                             <motion.span
                                 animate={{ width: ["0%", "100%", "0%"] }}
                                 transition={{ duration: 3, repeat: Infinity }}
@@ -191,341 +165,211 @@ const ProjectsSection = () => {
                         transition={{ delay: 0.3, duration: 0.6 }}
                         className="text-base sm:text-lg md:text-xl text-cosmic-text-secondary max-w-3xl mx-auto leading-relaxed px-2 sm:px-0"
                     >
-                        <span className="text-cosmic-primary font-semibold">2 production-ready applications</span> showcasing expertise in
-                        <span className="text-cosmic-secondary font-semibold"> secure architecture</span> and
-                        <span className="text-cosmic-accent font-semibold"> scalable solutions</span>.
+                        <span className="text-cosmic-primary font-semibold">3 production-ready applications</span> showcasing
+                        <span className="text-cosmic-secondary font-semibold"> modern web technologies</span> and
+                        <span className="text-cosmic-accent font-semibold"> innovative solutions</span>.
                     </motion.p>
                 </motion.div>
 
-                {/* Projects Showcase - Responsive */}
-                <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 lg:gap-12 mb-12 sm:mb-16 md:mb-20">
+                {/* Outstanding Project Showcase - Responsive - 3 Projects */}
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-12 sm:mb-16 md:mb-20">
                     {projects.map((project, index) => (
                         <motion.div
                             key={project.id}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.15 }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
                             onMouseEnter={() => setHoveredProject(project.id)}
                             onMouseLeave={() => setHoveredProject(null)}
                             className="relative group"
                         >
-                            {/* Project Card */}
-                            <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg overflow-hidden h-full transition-all duration-500 hover:shadow-cosmic-xl">
+                            {/* Project Card with Outstanding Design */}
+                            <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg overflow-hidden h-full transition-all duration-500 hover:shadow-cosmic-xl hover:scale-[1.02]">
                                 <CardContent className="p-0 h-full flex flex-col">
-                                    {/* Project Header with Gradient - FIXED HEIGHT */}
-                                    <div className={`relative h-32 sm:h-36 md:h-40 ${project.accentColor} overflow-hidden flex-shrink-0`}>
-                                        {/* Animated Background Pattern */}
-                                        <div className="absolute inset-0 opacity-10 sm:opacity-20">
-                                            <div className="absolute inset-0" style={{
-                                                backgroundImage: `radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
-                                                radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05) 0%, transparent 50%)`
-                                            }} />
-                                        </div>
+                                    {/* Project Image with Gradient Overlay */}
+                                    <div className={`relative h-48 sm:h-56 md:h-64 overflow-hidden group/image`}>
+                                        {/* Gradient Overlay */}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10 opacity-0 group-hover/image:opacity-100 transition-opacity duration-500" />
 
-                                        {/* Project Icon */}
+                                        {/* Main Project Image */}
                                         <motion.div
-                                            animate={hoveredProject === project.id ? { scale: 1.05, rotate: 3 } : { scale: 1, rotate: 0 }}
+                                            animate={hoveredProject === project.id ? { scale: 1.05 } : { scale: 1 }}
                                             transition={{ duration: 0.3 }}
-                                            className="absolute top-4 sm:top-5 left-4 sm:left-5 text-3xl sm:text-4xl md:text-5xl"
+                                            className="relative w-full h-full"
                                         >
-                                            {project.image}
+                                            <Image
+                                                src={project.image}
+                                                alt={project.title}
+                                                fill
+                                                className="object-cover transition-transform duration-700 group-hover/image:scale-110"
+                                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                            />
                                         </motion.div>
 
-                                        {/* Category Badge */}
-                                        <div className="absolute top-4 sm:top-5 right-4 sm:right-5">
-                                            <span className="px-2 sm:px-2.5 py-1 rounded-full glass-effect text-xs sm:text-xs font-bold backdrop-blur-sm border border-white/10">
+                                        {/* Category Badge - Floating */}
+                                        <div className="absolute top-4 right-4 z-20">
+                                            <motion.span
+                                                initial={{ opacity: 0, y: -20 }}
+                                                whileInView={{ opacity: 1, y: 0 }}
+                                                viewport={{ once: true }}
+                                                transition={{ delay: index * 0.2 }}
+                                                className="px-3 py-1.5 rounded-full glass-effect text-xs font-bold backdrop-blur-sm border border-white/10 shadow-lg"
+                                            >
                                                 {project.category}
-                                            </span>
+                                            </motion.span>
                                         </div>
 
-                                        {/* Project Title - Moved up to give space */}
-                                        <div className="absolute bottom-4 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5">
-                                            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-0.5 truncate">{project.title}</h3>
-                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary/90 truncate">{project.subtitle}</p>
-                                        </div>
-                                    </div>
-
-                                    {/* Stats Bar - NOW BELOW THE HEADER */}
-                                    <div className="px-4 sm:px-5 pt-4 pb-2 border-b border-white/5">
-                                        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-                                            {project.stats.map((stat, i) => (
-                                                <motion.div
-                                                    key={i}
-                                                    initial={{ opacity: 0, y: 10 }}
-                                                    whileInView={{ opacity: 1, y: 0 }}
-                                                    viewport={{ once: true }}
-                                                    transition={{ delay: i * 0.1 }}
-                                                    whileHover={{ scale: 1.05 }}
-                                                    className="p-2 sm:p-2.5 rounded-lg glass-effect text-center border border-white/5"
-                                                >
-                                                    <div className="flex items-center justify-center gap-1 sm:gap-1.5 mb-1">
-                                                        {stat.icon}
-                                                        <span className="text-sm sm:text-base font-bold">{stat.value}</span>
-                                                    </div>
-                                                    <p className="text-[10px] sm:text-xs text-cosmic-text-secondary leading-tight">{stat.label}</p>
-                                                </motion.div>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Project Content - REST OF THE CONTENT */}
-                                    <div className="flex-1 p-4 sm:p-5 md:p-6 flex flex-col">
-                                        <p className="text-sm sm:text-base text-cosmic-text-secondary mb-4 sm:mb-5 leading-relaxed flex-1">
-                                            {project.description}
-                                        </p>
-
-                                        {/* Key Features */}
-                                        <div className="mb-4 sm:mb-5">
-                                            <h4 className="text-sm sm:text-base font-bold mb-2 sm:mb-3 flex items-center gap-2">
-                                                <Zap className="w-3 h-3 sm:w-4 sm:h-4 text-cosmic-accent" />
-                                                Key Features
-                                            </h4>
-                                            <div className="space-y-1.5">
-                                                {project.features.map((feature, i) => (
+                                        {/* Project Stats - Floating on Hover */}
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: index * 0.3 }}
+                                            className="absolute bottom-4 left-4 right-4 z-20 opacity-0 group-hover/image:opacity-100 transition-opacity duration-500"
+                                        >
+                                            <div className="flex justify-between">
+                                                {project.stats.map((stat, i) => (
                                                     <motion.div
-                                                        key={i}
-                                                        initial={{ opacity: 0, x: -10 }}
-                                                        whileInView={{ opacity: 1, x: 0 }}
-                                                        viewport={{ once: true }}
-                                                        transition={{ delay: i * 0.1 }}
-                                                        className="flex items-center gap-2 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all duration-300"
-                                                    >
-                                                        <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-cosmic-primary to-cosmic-secondary flex-shrink-0" />
-                                                        <span className="text-xs sm:text-sm flex-1">{feature}</span>
-                                                    </motion.div>
-                                                ))}
-                                            </div>
-                                        </div>
-
-                                        {/* Security Features */}
-                                        <div className="mb-4 sm:mb-5">
-                                            <h4 className="text-sm sm:text-base font-bold mb-2 sm:mb-3 flex items-center gap-2">
-                                                <Shield className="w-3 h-3 sm:w-4 sm:h-4 text-cosmic-primary" />
-                                                Security
-                                            </h4>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                {project.security.map((item, i) => (
-                                                    <motion.span
                                                         key={i}
                                                         initial={{ opacity: 0, scale: 0.8 }}
                                                         whileInView={{ opacity: 1, scale: 1 }}
                                                         viewport={{ once: true }}
-                                                        transition={{ delay: i * 0.05 }}
-                                                        whileHover={{ scale: 1.05 }}
-                                                        className="px-2 py-1 rounded-full glass-effect text-xs font-medium border border-white/5"
+                                                        transition={{ delay: i * 0.1 + 0.2 }}
+                                                        className="text-center"
                                                     >
-                                                        {item}
-                                                    </motion.span>
+                                                        <div className={`text-xl font-bold ${stat.color}`}>{stat.value}</div>
+                                                        <div className="text-xs text-white/80">{stat.label}</div>
+                                                    </motion.div>
                                                 ))}
                                             </div>
-                                        </div>
+                                        </motion.div>
+                                    </div>
 
-                                        {/* Technologies */}
-                                        <div className="mb-5 sm:mb-6">
-                                            <h4 className="text-sm sm:text-base font-bold mb-2 sm:mb-3 flex items-center gap-2">
-                                                <Code2 className="w-3 h-3 sm:w-4 sm:h-4 text-cosmic-secondary" />
-                                                Tech Stack
-                                            </h4>
-                                            <div className="flex flex-wrap gap-1.5">
-                                                {project.tech.map((tech, i) => (
-                                                    <motion.span
-                                                        key={tech}
-                                                        initial={{ opacity: 0, scale: 0 }}
-                                                        whileInView={{ opacity: 1, scale: 1 }}
-                                                        viewport={{ once: true }}
-                                                        transition={{ delay: i * 0.05 }}
-                                                        whileHover={{ scale: 1.1, y: -2 }}
-                                                        className="px-2 py-1 rounded-full glass-effect text-xs font-medium border border-white/5 hover:border-cosmic-primary/30 transition-all duration-300 cursor-pointer"
-                                                    >
-                                                        {tech}
-                                                    </motion.span>
-                                                ))}
-                                            </div>
-                                        </div>
+                                    {/* Project Info Section */}
+                                    <div className="flex-1 p-4 sm:p-5 flex flex-col">
+                                        {/* Project Title with Animation */}
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 10 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: index * 0.1 + 0.2 }}
+                                            className="mb-3"
+                                        >
+                                            <h3 className="text-xl sm:text-2xl font-bold mb-1 bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
+                                                {project.title}
+                                            </h3>
+                                            <p className="text-sm text-cosmic-text-secondary/90">{project.subtitle}</p>
+                                        </motion.div>
 
-                                        {/* Action Buttons */}
-                                        <div className="flex gap-2 mt-auto">
+                                        {/* Tech Stack Tags - Subtle */}
+                                        <motion.div
+                                            initial={{ opacity: 0 }}
+                                            whileInView={{ opacity: 1 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: index * 0.1 + 0.3 }}
+                                            className="mb-4 flex flex-wrap gap-1"
+                                        >
+                                            {project.tech.slice(0, 3).map((tech, i) => (
+                                                <span
+                                                    key={i}
+                                                    className="px-2 py-0.5 rounded-full text-xs bg-white/5 text-white/60 border border-white/10"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                            {project.tech.length > 3 && (
+                                                <span className="px-2 py-0.5 rounded-full text-xs bg-white/5 text-white/60 border border-white/10">
+                                                    +{project.tech.length - 3}
+                                                </span>
+                                            )}
+                                        </motion.div>
+
+                                        {/* Action Buttons - Modern Design */}
+                                        <div className="flex gap-2 mt-auto pt-4 border-t border-white/10">
                                             <Button
                                                 variant="outline"
                                                 onClick={() => window.open(project.github, '_blank')}
-                                                className="flex-1 rounded-full border-cosmic-primary/30 hover:bg-cosmic-primary/10 hover:border-cosmic-primary transition-all duration-300 group/btn py-2"
+                                                className="flex-1 rounded-full border-cosmic-primary/30 hover:bg-cosmic-primary/10 hover:border-cosmic-primary transition-all duration-300 group/btn py-2 px-3"
                                             >
-                                                <Github className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1.5 group-hover/btn:scale-110 transition-transform duration-300" />
-                                                <span className="text-xs sm:text-sm">Code</span>
+                                                <Github className="w-4 h-4 mr-2 group-hover/btn:scale-110 transition-transform duration-300" />
+                                                <span className="text-sm">Code</span>
                                             </Button>
                                             <Button
                                                 onClick={() => window.open(project.live, '_blank')}
-                                                className={`flex-1 rounded-full bg-gradient-to-r ${project.primaryColor} text-white hover:shadow-cosmic-lg transition-all duration-300 group/btn py-2`}
+                                                className={`flex-1 rounded-full bg-gradient-to-r ${project.primaryColor} text-white hover:shadow-cosmic-lg transition-all duration-300 group/btn py-2 px-3`}
                                             >
-                                                <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1.5 group-hover/btn:scale-110 transition-transform duration-300" />
-                                                <span className="text-xs sm:text-sm">Live</span>
+                                                <ExternalLink className="w-4 h-4 mr-2 group-hover/btn:scale-110 transition-transform duration-300" />
+                                                <span className="text-sm">Live</span>
+                                            </Button>
+                                            <Button
+                                                onClick={() => handleViewDetails(project.id)}
+                                                variant="outline"
+                                                className="rounded-full border-cosmic-accent/30 hover:bg-cosmic-accent/10 hover:border-cosmic-accent transition-all duration-300 group/btn py-2 px-3 min-w-[40px]"
+                                            >
+                                                <Eye className="w-4 h-4 group-hover/btn:scale-110 transition-transform duration-300" />
                                             </Button>
                                         </div>
                                     </div>
                                 </CardContent>
                             </Card>
 
-                            {/* Hover Glow Effect */}
-                            <div className={`absolute -inset-1 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-r ${project.primaryColor} blur-lg sm:blur-xl opacity-0 group-hover:opacity-10 sm:group-hover:opacity-20 transition-opacity duration-500 -z-10`} />
+                            {/* Animated Glow Effect */}
+                            <div className={`absolute -inset-1 rounded-lg sm:rounded-xl md:rounded-2xl bg-gradient-to-r ${project.primaryColor} blur-lg sm:blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 -z-10`} />
+
+                            {/* Fixed Particles - No Math.random */}
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                                {[...Array(5)].map((_, i) => {
+                                    // Fixed positions to avoid hydration mismatch
+                                    const positions = [
+                                        { x: 10, y: 20 },
+                                        { x: 80, y: 40 },
+                                        { x: 50, y: 70 },
+                                        { x: 20, y: 50 },
+                                        { x: 70, y: 10 }
+                                    ];
+                                    const pos = positions[i] || { x: 50, y: 50 };
+
+                                    return (
+                                        <motion.div
+                                            key={i}
+                                            className="absolute w-1 h-1 bg-gradient-to-r from-cosmic-primary to-cosmic-secondary rounded-full"
+                                            style={{
+                                                left: `${pos.x}%`,
+                                                top: `${pos.y}%`,
+                                            }}
+                                            animate={{
+                                                opacity: [0, 0.7, 0],
+                                                scale: [0, 1, 0],
+                                            }}
+                                            transition={{
+                                                duration: 3,
+                                                repeat: Infinity,
+                                                delay: i * 0.5,
+                                                ease: "easeInOut"
+                                            }}
+                                        />
+                                    );
+                                })}
+                            </div>
                         </motion.div>
                     ))}
                 </div>
 
-                {/* Architecture Highlights - Responsive */}
+                {/* Call to Action */}
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.3, duration: 0.6 }}
-                    className="mb-12 sm:mb-16 md:mb-20"
+                    transition={{ delay: 0.5, duration: 0.6 }}
+                    className="text-center mt-12 sm:mt-16"
                 >
-                    <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg overflow-hidden">
-                        <CardContent className="p-4 sm:p-6 md:p-8">
-                            <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 sm:mb-8 md:mb-10">
-                                <div className="mb-4 md:mb-0">
-                                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
-                                        <span className="text-gradient-primary">Architecture</span>{" "}
-                                        <span className="text-gradient-accent">Highlights</span>
-                                    </h3>
-                                    <p className="text-sm sm:text-base text-cosmic-text-secondary max-w-2xl">
-                                        Advanced system design patterns and security implementations used across both production applications.
-                                    </p>
-                                </div>
-                                <div>
-                                    <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-cosmic-primary/10 to-cosmic-secondary/10 border border-cosmic-primary/20">
-                                        <Layers className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 text-cosmic-primary" />
-                                        <span className="text-xs sm:text-sm font-bold">SYSTEM DESIGN</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
-                                {architectureHighlights.map((highlight, index) => (
-                                    <motion.div
-                                        key={index}
-                                        initial={{ opacity: 0, y: 15 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: index * 0.1 }}
-                                        whileHover={{ scale: 1.02, y: -3 }}
-                                        className="p-4 sm:p-6 rounded-lg sm:rounded-xl md:rounded-2xl glass-effect border border-white/5 hover:border-cosmic-primary/20 transition-all duration-300"
-                                    >
-                                        <div className="flex items-start gap-3 sm:gap-4">
-                                            <div className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-gradient-to-r from-cosmic-primary/10 to-cosmic-secondary/10">
-                                                <div className="text-cosmic-primary">
-                                                    {highlight.icon}
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h4 className="text-base sm:text-lg font-bold mb-1.5 sm:mb-2">{highlight.title}</h4>
-                                                <p className="text-xs sm:text-sm text-cosmic-text-secondary mb-2 sm:mb-3">{highlight.description}</p>
-                                                <div className="flex flex-wrap gap-1.5">
-                                                    {highlight.projects.map((project, i) => (
-                                                        <span
-                                                            key={i}
-                                                            className="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-white/5 text-xs font-medium"
-                                                        >
-                                                            {project}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </CardContent>
-                    </Card>
-                </motion.div>
-
-                {/* Industry Experience Summary - Responsive */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4, duration: 0.6 }}
-                >
-                    <Card className="glass-effect border-white/10 shadow-cosmic-lg sm:shadow-cosmic-lg overflow-hidden relative group">
-                        {/* Animated Background */}
-                        <div className="absolute inset-0 opacity-5 sm:opacity-10">
-                            <div className="absolute inset-0" style={{
-                                backgroundImage: `radial-gradient(circle at 20% 50%, rgba(108, 99, 255, 0.15) 0%, transparent 50%),
-                                                  radial-gradient(circle at 80% 20%, rgba(54, 209, 220, 0.1) 0%, transparent 50%)`,
-                            }} />
-                        </div>
-
-                        <CardContent className="p-4 sm:p-6 md:p-8 relative z-10">
-                            <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-center">
-                                <div>
-                                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6">
-                                        <span className="text-gradient-primary">Production</span>{" "}
-                                        <span className="text-gradient-accent">Experience</span>
-                                    </h3>
-                                    <p className="text-sm sm:text-base md:text-lg text-cosmic-text-secondary mb-6 sm:mb-8">
-                                        <span className="text-cosmic-primary font-bold">2 industry-standard applications</span> deployed with
-                                        <span className="text-cosmic-secondary font-bold"> complex authentication systems</span> and
-                                        <span className="text-cosmic-accent font-bold"> scalable architectures</span>.
-                                    </p>
-
-                                    <div className="space-y-4 sm:space-y-6">
-                                        <div className="flex items-start gap-3 sm:gap-4">
-                                            <div className="p-1.5 sm:p-2 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-500/20">
-                                                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-emerald-500" />
-                                            </div>
-                                            <div>
-                                                <h4 className="text-base sm:text-lg md:text-xl font-bold mb-1.5 sm:mb-2">LocalEyes</h4>
-                                                <p className="text-xs sm:text-sm text-cosmic-text-secondary">
-                                                    PREN stack with <span className="text-emerald-500 font-semibold">PostgreSQL + Prisma ORM</span>,
-                                                    implementing secure OAuth2 and sophisticated database modeling for tourism services.
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-start gap-3 sm:gap-4">
-                                            <div className="p-1.5 sm:p-2 rounded-full bg-gradient-to-r from-cosmic-primary/20 to-cosmic-secondary/20">
-                                                <Package className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-cosmic-primary" />
-                                            </div>
-                                            <div>
-                                                <h4 className="text-base sm:text-lg md:text-xl font-bold mb-1.5 sm:mb-2">MamaParcel</h4>
-                                                <p className="text-xs sm:text-sm text-cosmic-text-secondary">
-                                                    Full MERN stack with <span className="text-cosmic-primary font-semibold">advanced JWT + Passport.js authentication</span>,
-                                                    featuring multi-role access control and real-time parcel tracking.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4">
-                                    {[
-                                        { icon: <Globe className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />, value: "2", label: "Live Apps", color: "text-cosmic-primary" },
-                                        { icon: <Database className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />, value: "2", label: "Database Systems", color: "text-cosmic-secondary" },
-                                        { icon: <Shield className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />, value: "3+", label: "Auth Strategies", color: "text-cosmic-accent" },
-                                        { icon: <Clock className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />, value: "3+", label: "Years Expertise", color: "text-cosmic-primary" },
-                                        { icon: <Users className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />, value: "5+", label: "User Roles", color: "text-cosmic-secondary" },
-                                        { icon: <Server className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />, value: "50+", label: "API Endpoints", color: "text-cosmic-accent" },
-                                    ].map((stat, index) => (
-                                        <motion.div
-                                            key={index}
-                                            initial={{ opacity: 0, scale: 0.8 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ delay: index * 0.1 }}
-                                            whileHover={{ scale: 1.05, y: -3 }}
-                                            className="p-3 sm:p-4 md:p-6 rounded-lg sm:rounded-xl glass-effect text-center border border-white/5"
-                                        >
-                                            <div className={`${stat.color} mb-2 sm:mb-3 flex justify-center`}>
-                                                {stat.icon}
-                                            </div>
-                                            <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-1">{stat.value}</div>
-                                            <p className="text-xs sm:text-sm text-cosmic-text-secondary">{stat.label}</p>
-                                        </motion.div>
-                                    ))}
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <div className="inline-flex items-center px-6 py-3 rounded-full glass-effect border border-cosmic-primary/30">
+                        <Sparkles className="w-4 h-4 mr-2 text-cosmic-accent" />
+                        <span className="text-sm font-medium">
+                            Click <span className="text-cosmic-accent font-semibold">&quot;Details&quot;</span> for in-depth project insights
+                        </span>
+                    </div>
                 </motion.div>
             </div>
         </section>
